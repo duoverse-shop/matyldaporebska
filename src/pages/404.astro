@@ -3,8 +3,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 ---
 
 <BaseLayout title="Nie znaleziono" description="Ta strona nie istnieje.">
-  <h1>Nie znaleziono</h1>
-  <p class="lede">
-    Nie ma takiej strony. Wróć na <a href="/">stronę główną</a>.
-  </p>
+  <header class="band band-rose page-hero">
+    <div class="shell">
+      <h1>Nie znaleziono</h1>
+      <p class="lede">Nie ma takiej strony.</p>
+      <div class="hero-actions">
+        <a class="button" href="/">Strona główna</a>
+      </div>
+    </div>
+  </header>
 </BaseLayout>

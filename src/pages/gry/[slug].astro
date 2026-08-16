@@ -25,19 +25,37 @@ const offer = await fetchProductOffer(product.data.shopifyHandle)
 ---
 
 <BaseLayout title={product.data.title} description={product.data.description}>
-  <article class="prose">
-    <span class="kicker">Gra</span>
-    <h1>{product.data.title}</h1>
-    <Content />
-  </article>
-  {offer && <ProductOffer client:visible offer={offer} />}
-  {
-    !offer && (
-      <p>
-        <a href={`https://duoverse.shop/products/${product.data.shopifyHandle}`}>
-          Zobacz w sklepie Duoverse
-        </a>
-      </p>
-    )
-  }
+  <header class="band band-rose page-hero">
+    <div class="shell product-stage">
+      {
+        offer?.imageUrl && (
+          <div class="product-portrait">
+            <img src={offer.imageUrl} alt={offer.imageAlt || product.data.title} width="720" height="900" />
+          </div>
+        )
+      }
+      <div>
+        <span class="article-meta">Gra</span>
+        <h1>{product.data.title}</h1>
+        <p class="lede">{product.data.description}</p>
+        {offer && <ProductOffer client:visible offer={offer} />}
+        {
+          !offer && (
+            <p>
+              <a class="button" href={`https://duoverse.shop/products/${product.data.shopifyHandle}`}>
+                Zobacz w sklepie Duoverse
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </header>
+  <section class="band">
+    <div class="shell">
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </section>
 </BaseLayout>

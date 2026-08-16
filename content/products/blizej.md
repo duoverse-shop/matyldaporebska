@@ -1,5 +1,5 @@
 ---
-title: Blizej
+title: Bliżej
 description: Gra, która pomaga wracać do siebie nawzajem — bez scenariusza na siłę.
 publishedAt: 2026-08-16
 shopifyHandle: blizej

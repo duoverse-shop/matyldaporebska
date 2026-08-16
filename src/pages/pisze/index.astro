@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import ArticleCard from '@/components/ArticleCard.astro'
 import { isPublished } from '@/lib/content'
 
 const posts = (await getCollection('posts', isPublished)).sort(
@@ -9,18 +10,21 @@ const posts = (await getCollection('posts', isPublished)).sort(
 ---
 
 <BaseLayout title="Piszę" description="Teksty Matyldy Porębskiej.">
-  <h1>Piszę</h1>
-  <p class="lede">Artykuły i notatki o relacjach, bliskości i pracy z parami.</p>
-  <ul class="article-list">
-    {
-      posts.map((post) => (
-        <li>
-          <a href={`/pisze/${post.id}/`}>
-            <h2>{post.data.title}</h2>
-            <p>{post.data.description}</p>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <header class="band band-rose page-hero">
+    <div class="shell">
+      <h1>Piszę</h1>
+      <p class="lede">Artykuły i notatki o relacjach, bliskości i pracy z parami.</p>
+    </div>
+  </header>
+  <section class="band">
+    <div class="shell">
+      <ul class="card-grid">
+        {
+          posts.map((post) => (
+            <ArticleCard href={`/pisze/${post.id}/`} title={post.data.title} description={post.data.description} />
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 </BaseLayout>

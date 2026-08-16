@@ -22,8 +22,17 @@ const { Content } = await render(page)
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
-  <article class="prose">
-    <h1>{page.data.title}</h1>
-    <Content />
-  </article>
+  <header class="band band-rose page-hero">
+    <div class="shell">
+      <h1>{page.data.title}</h1>
+      <p class="lede">{page.data.description}</p>
+    </div>
+  </header>
+  <section class="band">
+    <div class="shell">
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </section>
 </BaseLayout>

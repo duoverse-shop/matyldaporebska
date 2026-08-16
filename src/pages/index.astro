@@ -1,7 +1,10 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import ProductCard from '@/components/ProductCard.astro'
+import ArticleCard from '@/components/ArticleCard.astro'
 import { isPublished } from '@/lib/content'
+import { fetchCatalog, formatMoney } from '@/lib/shopify'
 
 const home = await getEntry('pages', 'index')
 
@@ -13,28 +16,97 @@ const { Content } = await render(home)
 const posts = (await getCollection('posts', isPublished)).sort(
   (left, right) => right.data.publishedAt.valueOf() - left.data.publishedAt.valueOf(),
 )
+const products = await getCollection('products', isPublished)
+const catalog = await fetchCatalog()
 ---
 
 <BaseLayout title={home.data.title} description={home.data.description}>
-  <article class="prose">
-    <h1>{home.data.title}</h1>
-    <Content />
-  </article>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>{home.data.title}</h1>
+      <div class="lede">
+        <Content />
+      </div>
+      <div class="hero-actions">
+        <a class="button" href="/gry/">Zobacz gry</a>
+        <a class="button button-ghost" href="/o-mnie/">O mnie</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <p>Psychoterapeutka par. Autorka. Twórczyni gier, które wracają do bliskości.</p>
+    </div>
+  </section>
+
   {
-    posts.length > 0 && (
-      <section>
-        <h2>Piszę</h2>
-        <ul class="article-list">
-          {posts.map((post) => (
-            <li>
-              <a href={`/pisze/${post.id}/`}>
-                <h2>{post.data.title}</h2>
-                <p>{post.data.description}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+    products.length > 0 && (
+      <section class="band">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Gry</h2>
+            <a href="/gry/">Wszystkie gry</a>
+          </div>
+          <ul class="card-grid">
+            {products.slice(0, 3).map((product) => {
+              const offer = catalog.get(product.data.shopifyHandle)
+
+              return (
+                <ProductCard
+                  href={`/gry/${product.id}/`}
+                  title={product.data.title}
+                  description={product.data.description}
+                  imageUrl={offer?.imageUrl}
+                  imageAlt={offer?.imageAlt}
+                  priceLabel={offer ? formatMoney(offer.amount, offer.currencyCode) : null}
+                  fallbackLetter={product.data.title.slice(0, 1)}
+                />
+              )
+            })}
+          </ul>
+        </div>
       </section>
     )
   }
+
+  <section class="band band-sand">
+    <div class="shell split">
+      <div class="split-copy">
+        <h2>O mnie</h2>
+        <p class="lede">
+          Psycholożka i psychoterapeutka par. Pracuje w Laboratorium Psychoedukacji, pisze o relacjach i układa gry, które pomagają mówić o tym, o czym trudno przy stole.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/o-mnie/">Więcej o mnie</a>
+        </div>
+      </div>
+      <figure class="quote">
+        <blockquote>Z tej praktyki powstało Duoverse — gry, które wracają do bliskości bez scenariusza na siłę.</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="band">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Piszę</h2>
+            <a href="/pisze/">Wszystkie teksty</a>
+          </div>
+          <ul class="card-grid">
+            {posts.map((post) => (
+              <ArticleCard href={`/pisze/${post.id}/`} title={post.data.title} description={post.data.description} />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="band band-navy">
+    <div class="shell cta-copy">
+      <h2>Gry są w sklepie Duoverse</h2>
+      <p>Tu jest głos i kontekst. Cena, stany i zamówienie zostają po stronie sklepu.</p>
+      <a class="button button-on-navy" href="https://duoverse.shop">Przejdź do sklepu</a>
+    </div>
+  </section>
 </BaseLayout>

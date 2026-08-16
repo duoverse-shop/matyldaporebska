@@ -1,24 +1,42 @@
 ---
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import ProductCard from '@/components/ProductCard.astro'
 import { isPublished } from '@/lib/content'
+import { fetchCatalog, formatMoney } from '@/lib/shopify'
 
 const products = await getCollection('products', isPublished)
+const catalog = await fetchCatalog()
 ---
 
 <BaseLayout title="Gry" description="Gry psychologiczne dla par, o których pisze Matylda Porębska.">
-  <h1>Gry</h1>
-  <p class="lede">Narzędzia, które powstały z pracy z parami. Kupisz je w sklepie Duoverse.</p>
-  <ul class="product-list">
-    {
-      products.map((product) => (
-        <li>
-          <a href={`/gry/${product.id}/`}>
-            <h2>{product.data.title}</h2>
-            <p>{product.data.description}</p>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <header class="band band-rose page-hero">
+    <div class="shell">
+      <h1>Gry</h1>
+      <p class="lede">Narzędzia, które powstały z pracy z parami. Kupisz je w sklepie Duoverse.</p>
+    </div>
+  </header>
+  <section class="band">
+    <div class="shell">
+      <ul class="card-grid">
+        {
+          products.map((product) => {
+            const offer = catalog.get(product.data.shopifyHandle)
+
+            return (
+              <ProductCard
+                href={`/gry/${product.id}/`}
+                title={product.data.title}
+                description={product.data.description}
+                imageUrl={offer?.imageUrl}
+                imageAlt={offer?.imageAlt}
+                priceLabel={offer ? formatMoney(offer.amount, offer.currencyCode) : null}
+                fallbackLetter={product.data.title.slice(0, 1)}
+              />
+            )
+          })
+        }
+      </ul>
+    </div>
+  </section>
 </BaseLayout>

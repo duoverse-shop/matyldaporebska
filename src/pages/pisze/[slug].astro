@@ -27,9 +27,18 @@ const publishedLabel = post.data.publishedAt.toLocaleDateString('pl-PL', {
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
-  <article class="prose">
-    <span class="kicker">{publishedLabel}</span>
-    <h1>{post.data.title}</h1>
-    <Content />
-  </article>
+  <header class="band band-rose page-hero">
+    <div class="shell">
+      <span class="article-meta">{publishedLabel}</span>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+    </div>
+  </header>
+  <section class="band">
+    <div class="shell">
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </section>
 </BaseLayout>
