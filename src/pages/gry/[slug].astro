@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import ProductOffer from '@/components/ProductOffer'
+import { isPublished } from '@/lib/content'
+import { fetchProductOffer } from '@/lib/shopify'
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', isPublished)
+
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product },
+  }))
+}
+
+type ProductProperties = {
+  product: CollectionEntry<'products'>
+}
+
+const { product } = Astro.props as ProductProperties
+const { Content } = await render(product)
+const offer = await fetchProductOffer(product.data.shopifyHandle)
+---
+
+<BaseLayout title={product.data.title} description={product.data.description}>
+  <article class="prose">
+    <span class="kicker">Gra</span>
+    <h1>{product.data.title}</h1>
+    <Content />
+  </article>
+  {offer && <ProductOffer client:visible offer={offer} />}
+  {
+    !offer && (
+      <p>
+        <a href={`https://duoverse.shop/products/${product.data.shopifyHandle}`}>
+          Zobacz w sklepie Duoverse
+        </a>
+      </p>
+    )
+  }
+</BaseLayout>

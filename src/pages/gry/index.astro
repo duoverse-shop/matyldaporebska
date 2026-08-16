@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { isPublished } from '@/lib/content'
+
+const products = await getCollection('products', isPublished)
+---
+
+<BaseLayout title="Gry" description="Gry psychologiczne dla par, o których pisze Matylda Porębska.">
+  <h1>Gry</h1>
+  <p class="lede">Narzędzia, które powstały z pracy z parami. Kupisz je w sklepie Duoverse.</p>
+  <ul class="product-list">
+    {
+      products.map((product) => (
+        <li>
+          <a href={`/gry/${product.id}/`}>
+            <h2>{product.data.title}</h2>
+            <p>{product.data.description}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

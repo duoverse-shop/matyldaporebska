@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { isPublished } from '@/lib/content'
+
+const posts = (await getCollection('posts', isPublished)).sort(
+  (left, right) => right.data.publishedAt.valueOf() - left.data.publishedAt.valueOf(),
+)
+---
+
+<BaseLayout title="Piszę" description="Teksty Matyldy Porębskiej.">
+  <h1>Piszę</h1>
+  <p class="lede">Artykuły i notatki o relacjach, bliskości i pracy z parami.</p>
+  <ul class="article-list">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/pisze/${post.id}/`}>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

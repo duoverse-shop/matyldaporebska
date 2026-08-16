@@ -1,0 +1,241 @@
+:root {
+  --color-bg: oklch(0.985 0.01 165);
+  --color-ink: oklch(0.22 0.03 165);
+  --color-muted: oklch(0.4 0.025 165);
+  --color-accent: oklch(0.38 0.09 165);
+  --color-line: oklch(0.9 0.02 165);
+  --color-banner: oklch(0.32 0.08 165);
+  --color-banner-ink: oklch(0.97 0.01 165);
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --space-page: clamp(1.25rem, 4vw, 3rem);
+  --measure: 38rem;
+  --z-sticky: 20;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+main {
+  flex: 1;
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: 2.5rem var(--space-page) 4rem;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  padding: 0.55rem var(--space-page);
+  background: var(--color-banner);
+  color: var(--color-banner-ink);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+}
+
+.preview-banner code {
+  font-size: 0.8125rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.25rem var(--space-page) 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+}
+
+.site-header nav a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current='page'] {
+  color: var(--color-ink);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem var(--space-page) 2rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.lede {
+  max-width: var(--measure);
+  font-size: 1.25rem;
+  color: var(--color-muted);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose :first-child {
+  margin-top: 0;
+}
+
+.article-list,
+.product-list {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.article-list a,
+.product-list a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-list h2,
+.product-list h2 {
+  margin: 0 0 0.35rem;
+}
+
+.article-list p,
+.product-list p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 22rem;
+  margin-top: 2.5rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--color-line);
+  color: inherit;
+  text-decoration: none;
+  transition-property: transform, border-color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.product-offer:hover {
+  border-color: var(--color-accent);
+  color: inherit;
+}
+
+.product-offer:active {
+  transform: scale(0.96);
+}
+
+.product-offer-kicker {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-offer-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.product-offer-price {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-offer {
+    transition: none;
+  }
+
+  .product-offer:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,40 @@
+---
+import { getCollection, getEntry, render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { isPublished } from '@/lib/content'
+
+const home = await getEntry('pages', 'index')
+
+if (!home) {
+  throw new Error('Missing content/pages/index.md')
+}
+
+const { Content } = await render(home)
+const posts = (await getCollection('posts', isPublished)).sort(
+  (left, right) => right.data.publishedAt.valueOf() - left.data.publishedAt.valueOf(),
+)
+---
+
+<BaseLayout title={home.data.title} description={home.data.description}>
+  <article class="prose">
+    <h1>{home.data.title}</h1>
+    <Content />
+  </article>
+  {
+    posts.length > 0 && (
+      <section>
+        <h2>Piszę</h2>
+        <ul class="article-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/pisze/${post.id}/`}>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

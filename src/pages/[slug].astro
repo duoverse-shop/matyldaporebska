@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { isPublished } from '@/lib/content'
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (page) => page.id !== 'index' && isPublished(page))
+
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }))
+}
+
+type PageProperties = {
+  page: CollectionEntry<'pages'>
+}
+
+const { page } = Astro.props as PageProperties
+const { Content } = await render(page)
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <article class="prose">
+    <h1>{page.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>

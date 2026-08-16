@@ -1,0 +1,35 @@
+---
+interface Props {
+  currentPath: string
+}
+
+const { currentPath } = Astro.props
+
+const links = [
+  { href: '/', label: 'Start' },
+  { href: '/o-mnie/', label: 'O mnie' },
+  { href: '/pisze/', label: 'Piszę' },
+  { href: '/gry/', label: 'Gry' },
+]
+
+function isCurrent(href: string) {
+  if (href === '/') {
+    return currentPath === '/'
+  }
+
+  return currentPath.startsWith(href)
+}
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/">Matylda Porębska</a>
+  <nav aria-label="Główne">
+    {
+      links.map((link) => (
+        <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
