@@ -1,0 +1,15 @@
+---
+import Shell from '@/components/Shell.astro'
+import { authorCopy } from '@/lib/copy'
+---
+
+<Shell>
+  <section class="author-block">
+    <img src={authorCopy.image} alt={authorCopy.imageAlt} loading="lazy" />
+    <div>
+      <h2 class="display-sub">{authorCopy.title}</h2>
+      <p class="author-quote">{authorCopy.quote}</p>
+      <p class="author-bio">{authorCopy.bio}</p>
+    </div>
+  </section>
+</Shell>

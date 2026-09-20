@@ -1,15 +1,18 @@
 ---
+import Button from '@/components/Button.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import Shell from '@/components/Shell.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import { labels } from '@/lib/site'
 ---
 
-<BaseLayout title="Nie znaleziono" description="Ta strona nie istnieje.">
-  <header class="band band-rose page-hero">
-    <div class="shell">
-      <h1>Nie znaleziono</h1>
-      <p class="lede">Nie ma takiej strony.</p>
-      <div class="hero-actions">
-        <a class="button" href="/">Strona główna</a>
-      </div>
+<BaseLayout title={labels.notFound} description={labels.notFoundLede}>
+  <PageTitle title={labels.notFound} />
+
+  <Shell width="narrow">
+    <p class="lede-center">{labels.notFoundLede}</p>
+    <div class="section-action">
+      <Button href="/" variant="rose">{labels.home}</Button>
     </div>
-  </header>
+  </Shell>
 </BaseLayout>

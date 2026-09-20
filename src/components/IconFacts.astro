@@ -1,0 +1,28 @@
+---
+import Icon from '@/components/Icon.astro'
+import type { IconName } from '@/lib/icons'
+
+interface Props {
+  label?: string
+  summary?: string
+  items: readonly { icon: IconName; label: string }[]
+  columns?: number
+}
+
+const { label, summary, items, columns = 3 } = Astro.props
+---
+
+<div class="icon-facts">
+  {label && <p class="icon-facts-label">{label}</p>}
+  {summary && <p class="icon-facts-summary">{summary}</p>}
+  <ul class="icon-grid" style={`--icon-columns: ${columns}`}>
+    {
+      items.map((item) => (
+        <li>
+          <Icon name={item.icon} />
+          <span>{item.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

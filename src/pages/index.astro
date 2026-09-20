@@ -1,112 +1,85 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content'
-import BaseLayout from '@/layouts/BaseLayout.astro'
-import ProductCard from '@/components/ProductCard.astro'
+import ArrowLink from '@/components/ArrowLink.astro'
 import ArticleCard from '@/components/ArticleCard.astro'
-import { isPublished } from '@/lib/content'
-import { fetchCatalog, formatMoney } from '@/lib/shopify'
+import Button from '@/components/Button.astro'
+import GameCard from '@/components/GameCard.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import OffsetBlock from '@/components/OffsetBlock.astro'
+import PathCard from '@/components/PathCard.astro'
+import PracticeCard from '@/components/PracticeCard.astro'
+import Shell from '@/components/Shell.astro'
+import Split from '@/components/Split.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { fetchGameListings } from '@/lib/catalog'
+import { homeCopy, images } from '@/lib/copy'
+import { fetchPosts } from '@/lib/posts'
+import { siteName } from '@/lib/site'
 
-const home = await getEntry('pages', 'index')
-
-if (!home) {
-  throw new Error('Missing content/pages/index.md')
-}
-
-const { Content } = await render(home)
-const posts = (await getCollection('posts', isPublished)).sort(
-  (left, right) => right.data.publishedAt.valueOf() - left.data.publishedAt.valueOf(),
-)
-const products = await getCollection('products', isPublished)
-const catalog = await fetchCatalog()
+const listings = await fetchGameListings()
+const posts = (await fetchPosts()).slice(0, 4)
 ---
 
-<BaseLayout title={home.data.title} description={home.data.description}>
+<BaseLayout title={siteName} description={homeCopy.metaDescription}>
   <section class="hero">
     <div class="hero-copy">
-      <h1>{home.data.title}</h1>
-      <div class="lede">
-        <Content />
-      </div>
-      <div class="hero-actions">
-        <a class="button" href="/gry/">Zobacz gry</a>
-        <a class="button button-ghost" href="/o-mnie/">O mnie</a>
-      </div>
+      <h1 class="display-hero">{homeCopy.hero.title}</h1>
+      <p>{homeCopy.hero.lede}</p>
+      <Button href={homeCopy.hero.cta.href} variant="rose">{homeCopy.hero.cta.label}</Button>
     </div>
-    <div class="hero-panel">
-      <p>Psychoterapeutka par. Autorka. Twórczyni gier, które wracają do bliskości.</p>
-    </div>
+    <img class="hero-portrait" src={images.hero} alt={siteName} loading="eager" />
   </section>
 
-  {
-    products.length > 0 && (
-      <section class="band">
-        <div class="shell">
-          <div class="section-head">
-            <h2>Gry</h2>
-            <a href="/gry/">Wszystkie gry</a>
-          </div>
-          <ul class="card-grid">
-            {products.slice(0, 3).map((product) => {
-              const offer = catalog.get(product.data.shopifyHandle)
+  <Shell>
+    <h2 class="display-section text-center">{homeCopy.games.title}</h2>
+    <p class="lede-center section-lede">{homeCopy.games.lede}</p>
+    <div class="card-grid section-body">
+      {listings.map((listing) => <GameCard listing={listing} />)}
+    </div>
+    <div class="section-action">
+      <Button href={homeCopy.games.cta.href} variant="rose">{homeCopy.games.cta.label}</Button>
+    </div>
+  </Shell>
 
-              return (
-                <ProductCard
-                  href={`/gry/${product.id}/`}
-                  title={product.data.title}
-                  description={product.data.description}
-                  imageUrl={offer?.imageUrl}
-                  imageAlt={offer?.imageAlt}
-                  priceLabel={offer ? formatMoney(offer.amount, offer.currencyCode) : null}
-                  fallbackLetter={product.data.title.slice(0, 1)}
-                />
-              )
-            })}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="band band-sand">
-    <div class="shell split">
-      <div class="split-copy">
-        <h2>O mnie</h2>
-        <p class="lede">
-          Psycholożka i psychoterapeutka par. Pracuje w Laboratorium Psychoedukacji, pisze o relacjach i układa gry, które pomagają mówić o tym, o czym trudno przy stole.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="/o-mnie/">Więcej o mnie</a>
-        </div>
+  <Shell>
+    <Split image={homeCopy.why.image} imageAlt={homeCopy.why.imageAlt}>
+      <h2 class="display-section">{homeCopy.why.title}</h2>
+      <div class="prose text-small">
+        {homeCopy.why.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
       </div>
-      <figure class="quote">
-        <blockquote>Z tej praktyki powstało Duoverse — gry, które wracają do bliskości bez scenariusza na siłę.</blockquote>
-      </figure>
-    </div>
-  </section>
+      <ArrowLink href={homeCopy.why.cta.href}>{homeCopy.why.cta.label}</ArrowLink>
+    </Split>
+  </Shell>
 
-  {
-    posts.length > 0 && (
-      <section class="band">
-        <div class="shell">
-          <div class="section-head">
-            <h2>Piszę</h2>
-            <a href="/pisze/">Wszystkie teksty</a>
-          </div>
-          <ul class="card-grid">
-            {posts.map((post) => (
-              <ArticleCard href={`/pisze/${post.id}/`} title={post.data.title} description={post.data.description} />
-            ))}
-          </ul>
+  <Shell>
+    <div class="practice">
+      <h2 class="display-block">{homeCopy.practice.title}</h2>
+      <PracticeCard credentials={homeCopy.practice.credentials} />
+    </div>
+  </Shell>
+
+  <Shell>
+    <div class="card-grid" style="--card-columns: 2; --card-gap: 26px">
+      {homeCopy.paths.map((path) => <PathCard {...path} />)}
+    </div>
+  </Shell>
+
+  <Shell>
+    <OffsetBlock title={homeCopy.writing.title}>
+      {homeCopy.writing.paragraphs.map((paragraph) => <p class="text-small">{paragraph}</p>)}
+      <ArrowLink href={homeCopy.writing.cta.href} class="offset-block-link">
+        {homeCopy.writing.cta.label}
+      </ArrowLink>
+    </OffsetBlock>
+    {
+      posts.length > 0 && (
+        <div class="article-rail section-body">
+          {posts.map((post) => (
+            <ArticleCard post={post} />
+          ))}
         </div>
-      </section>
-    )
-  }
+      )
+    }
+  </Shell>
 
-  <section class="band band-navy">
-    <div class="shell cta-copy">
-      <h2>Gry są w sklepie Duoverse</h2>
-      <p>Tu jest głos i kontekst. Cena, stany i zamówienie zostają po stronie sklepu.</p>
-      <a class="button button-on-navy" href="https://duoverse.shop">Przejdź do sklepu</a>
-    </div>
-  </section>
+  <Newsletter />
 </BaseLayout>

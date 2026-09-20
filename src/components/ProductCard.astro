@@ -1,34 +1,25 @@
 ---
+import Button from '@/components/Button.astro'
+import type { GameListing } from '@/lib/catalog'
+import { labels } from '@/lib/site'
+
 interface Props {
-  href: string
-  title: string
-  description: string
-  imageUrl?: string | null
-  imageAlt?: string | null
-  priceLabel?: string | null
-  fallbackLetter: string
+  listing: GameListing
 }
 
-const { href, title, description, imageUrl, imageAlt, priceLabel, fallbackLetter } = Astro.props
+const { listing } = Astro.props
+const { marketing } = listing
 ---
 
-<li>
-  <a class="card" href={href}>
-    <div class="card-media">
-      {
-        imageUrl ? (
-          <img src={imageUrl} alt={imageAlt || title} width="640" height="800" />
-        ) : (
-          <div class="card-fallback" aria-hidden="true">
-            {fallbackLetter}
-          </div>
-        )
-      }
-    </div>
-    <div class="card-body">
-      <h3>{title}</h3>
-      <p>{description}</p>
-      {priceLabel && <span class="card-price">{priceLabel}</span>}
-    </div>
+<article class="product-card">
+  <a class="product-frame" href={listing.pageUrl}>
+    <img src={marketing.image} alt={marketing.name} loading="lazy" />
   </a>
-</li>
+  <h3 class="card-title product-card-title">{listing.title}</h3>
+  <p class="product-card-kind">{marketing.kind}</p>
+  {listing.priceLabel && <p class="product-card-price">{listing.priceLabel}</p>}
+  <div class="product-card-actions">
+    <Button href={listing.cartUrl} variant="navy" external block>{labels.addToCart}</Button>
+    <Button href={listing.pageUrl} block>{labels.learnMoreButton}</Button>
+  </div>
+</article>

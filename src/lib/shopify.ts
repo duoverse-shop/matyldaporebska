@@ -28,12 +28,6 @@ type StorefrontProduct = {
   }
 }
 
-type StorefrontProductResponse = {
-  data?: {
-    product?: StorefrontProduct | null
-  }
-}
-
 type StorefrontCatalogResponse = {
   data?: {
     products?: {
@@ -97,27 +91,6 @@ export function formatMoney(amount: string, currencyCode: string) {
     style: 'currency',
     currency: currencyCode,
   }).format(Number(amount))
-}
-
-export async function fetchProductOffer(handle: ShopifyHandle): Promise<ShopifyProductOffer | null> {
-  const payload = await storefrontQuery<StorefrontProductResponse>(
-    `
-      query ProductOffer($handle: String!) {
-        product(handle: $handle) {
-          ${productFields}
-        }
-      }
-    `,
-    { handle },
-  )
-
-  const product = payload?.data?.product
-
-  if (!product) {
-    return null
-  }
-
-  return toOffer(product, handle)
 }
 
 export async function fetchCatalog(): Promise<Map<ShopifyHandle, ShopifyProductOffer>> {

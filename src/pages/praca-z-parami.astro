@@ -1,0 +1,89 @@
+---
+import Button from '@/components/Button.astro'
+import FaqList from '@/components/FaqList.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import OffsetBlock from '@/components/OffsetBlock.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import Shell from '@/components/Shell.astro'
+import SignalCloud from '@/components/SignalCloud.astro'
+import Split from '@/components/Split.astro'
+import Steps from '@/components/Steps.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { couplesCopy } from '@/lib/copy'
+---
+
+<BaseLayout title={couplesCopy.title} description={couplesCopy.metaDescription} bodyClass="tint-sand">
+  <PageTitle title={couplesCopy.title} />
+
+  <Shell>
+    <Split image={couplesCopy.intro.image} imageAlt={couplesCopy.intro.imageAlt} flip>
+      <h2 class="display-block">{couplesCopy.intro.title}</h2>
+      <div class="prose text-small">
+        {couplesCopy.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="btn-row">
+        {couplesCopy.intro.actions.map((action) => <Button href={action.href}>{action.label}</Button>)}
+      </div>
+    </Split>
+  </Shell>
+
+  <Shell>
+    <h2 class="display-section text-center">{couplesCopy.signals.title}</h2>
+    <SignalCloud items={couplesCopy.signals.items} />
+  </Shell>
+
+  <Shell>
+    <Split image={couplesCopy.understanding.image} imageAlt={couplesCopy.understanding.imageAlt}>
+      <h2 class="display-section">{couplesCopy.understanding.title}</h2>
+      <div class="prose text-small">
+        {couplesCopy.understanding.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </Split>
+  </Shell>
+
+  <Shell id={couplesCopy.therapy.id}>
+    <OffsetBlock title={couplesCopy.therapy.title}>
+      {couplesCopy.therapy.paragraphs.map((paragraph) => <p class="text-small">{paragraph}</p>)}
+    </OffsetBlock>
+  </Shell>
+
+  <Shell width="narrow">
+    <h2 class="display-section text-center">{couplesCopy.process.title}</h2>
+    <p class="lede-center section-lede">{couplesCopy.process.lede}</p>
+    <Steps steps={couplesCopy.process.steps} />
+    <p class="section-note text-small">{couplesCopy.process.note}</p>
+  </Shell>
+
+  <Shell>
+    <div class="info-panel">
+      <h2 class="display-sub">{couplesCopy.practical.title}</h2>
+      <div class="info-columns">
+        {couplesCopy.practical.columns.map((column) => <p>{column}</p>)}
+      </div>
+      <p class="info-note">{couplesCopy.practical.note}</p>
+    </div>
+  </Shell>
+
+  <Shell width="narrow" id={couplesCopy.workshops.id}>
+    <h2 class="display-section text-center">{couplesCopy.workshops.title}</h2>
+    <p class="lede-center section-lede">{couplesCopy.workshops.lede}</p>
+    <ul class="workshop-names">
+      {couplesCopy.workshops.names.map((name) => <li>{name}</li>)}
+    </ul>
+    <div class="prose text-small text-center section-body">
+      {couplesCopy.workshops.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="section-action">
+      <Button href={couplesCopy.workshops.cta.href} variant="rose" external>
+        {couplesCopy.workshops.cta.label}
+      </Button>
+    </div>
+  </Shell>
+
+  <Shell id="faq">
+    <h2 class="display-section text-center">{couplesCopy.faq.title}</h2>
+    <FaqList items={couplesCopy.faq.items} />
+  </Shell>
+
+  <Newsletter />
+</BaseLayout>

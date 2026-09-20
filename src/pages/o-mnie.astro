@@ -1,0 +1,55 @@
+---
+import Button from '@/components/Button.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import OffsetBlock from '@/components/OffsetBlock.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import Shell from '@/components/Shell.astro'
+import Split from '@/components/Split.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { aboutCopy } from '@/lib/copy'
+---
+
+<BaseLayout title={aboutCopy.title} description={aboutCopy.metaDescription}>
+  <PageTitle title={aboutCopy.title} />
+
+  <Shell>
+    <Split image={aboutCopy.intro.image} imageAlt={aboutCopy.intro.imageAlt}>
+      <h2 class="display-section">{aboutCopy.intro.title}</h2>
+      <div class="prose text-small">
+        {aboutCopy.intro.besideImage.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </Split>
+    <div class="prose text-small column-text section-body">
+      {aboutCopy.intro.belowImage.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </Shell>
+
+  <Shell>
+    <OffsetBlock title={aboutCopy.education.title}>
+      {aboutCopy.education.paragraphs.map((paragraph) => <p class="text-small">{paragraph}</p>)}
+    </OffsetBlock>
+  </Shell>
+
+  <Shell>
+    <OffsetBlock title={aboutCopy.certificates.title} flip>
+      {aboutCopy.certificates.paragraphs.map((paragraph) => <p class="text-small">{paragraph}</p>)}
+    </OffsetBlock>
+  </Shell>
+
+  <Shell>
+    <Split image={aboutCopy.method.image} imageAlt={aboutCopy.method.imageAlt} flip>
+      <h2 class="display-section">{aboutCopy.method.title}</h2>
+      <div class="prose text-small">
+        {aboutCopy.method.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </Split>
+  </Shell>
+
+  <Shell width="narrow">
+    <div class="btn-row">
+      {aboutCopy.actions.map((action) => <Button href={action.href} variant={action.variant}>{action.label}</Button>)}
+    </div>
+  </Shell>
+
+  <Newsletter />
+</BaseLayout>

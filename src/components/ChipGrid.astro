@@ -1,0 +1,15 @@
+---
+interface Props {
+  items: readonly { label: string; href?: string }[]
+}
+
+const { items } = Astro.props
+---
+
+<ul class="chip-grid">
+  {
+    items.map((item) => (
+      <li>{item.href ? <a class="chip" href={item.href}>{item.label}</a> : <span class="chip">{item.label}</span>}</li>
+    ))
+  }
+</ul>

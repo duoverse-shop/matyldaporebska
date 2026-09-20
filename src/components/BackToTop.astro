@@ -1,0 +1,22 @@
+---
+import Icon from '@/components/Icon.astro'
+import { labels } from '@/lib/site'
+---
+
+<button class="back-to-top" type="button" aria-label={labels.backToTop} data-back-to-top>
+  <Icon name="arrowUp" />
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-back-to-top]')
+
+  function syncVisibility() {
+    if (button) {
+      button.dataset.visible = String(window.scrollY > window.innerHeight * 0.6)
+    }
+  }
+
+  button?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+  window.addEventListener('scroll', syncVisibility, { passive: true })
+  syncVisibility()
+</script>

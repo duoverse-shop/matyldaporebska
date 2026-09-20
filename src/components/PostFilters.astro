@@ -1,0 +1,65 @@
+---
+import Icon from '@/components/Icon.astro'
+import { labels } from '@/lib/site'
+
+interface Props {
+  categories: readonly string[]
+}
+
+const { categories } = Astro.props
+---
+
+<div class="filter-row filter-caps" role="group" aria-label={labels.postFilters}>
+  {
+    categories.map((category, index) => (
+      <>
+        {index > 0 && <span class="filter-sep" aria-hidden="true">|</span>}
+        <button type="button" data-filter={category} aria-pressed="false">{category}</button>
+      </>
+    ))
+  }
+</div>
+
+<label class="search-field">
+  <Icon name="search" />
+  <input type="search" data-post-search placeholder={labels.search} aria-label={labels.search} />
+</label>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
+  const searchInput = document.querySelector<HTMLInputElement>('[data-post-search]')
+  const cards = document.querySelectorAll<HTMLElement>('.article-card')
+  const emptyMessage = document.querySelector<HTMLElement>('[data-post-empty]')
+  let activeCategory = ''
+
+  function applyFilters() {
+    const phrase = searchInput?.value.trim().toLowerCase() ?? ''
+    let visibleCount = 0
+
+    for (const card of cards) {
+      const matchesCategory = !activeCategory || card.dataset.category === activeCategory
+      const matchesPhrase = !phrase || (card.dataset.title ?? '').toLowerCase().includes(phrase)
+
+      card.hidden = !(matchesCategory && matchesPhrase)
+      visibleCount += card.hidden ? 0 : 1
+    }
+
+    if (emptyMessage) {
+      emptyMessage.hidden = visibleCount > 0
+    }
+  }
+
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.filter === activeCategory ? '' : (button.dataset.filter ?? '')
+
+      for (const other of filterButtons) {
+        other.ariaPressed = String(other.dataset.filter === activeCategory)
+      }
+
+      applyFilters()
+    })
+  }
+
+  searchInput?.addEventListener('input', applyFilters)
+</script>

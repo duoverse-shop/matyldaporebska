@@ -1,0 +1,19 @@
+---
+interface Props {
+  width?: 'default' | 'narrow' | 'text'
+  id?: string
+  class?: string
+}
+
+const { width = 'default', id, class: className }: Props = Astro.props
+
+const widthClasses = {
+  default: undefined,
+  narrow: 'shell-narrow',
+  text: 'shell-text',
+}
+---
+
+<div class:list={['shell', widthClasses[width], className]} id={id}>
+  <slot />
+</div>

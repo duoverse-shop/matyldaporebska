@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content'
+import ArrowLink from '@/components/ArrowLink.astro'
+import AuthorBlock from '@/components/AuthorBlock.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import Shell from '@/components/Shell.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { fetchPosts, type Post } from '@/lib/posts'
+import { labels } from '@/lib/site'
+
+export async function getStaticPaths() {
+  const posts = await fetchPosts()
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+interface Props {
+  post: Post
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <Shell class="page-head">
+    <p class="article-category">{post.data.category}</p>
+    <h1 class="article-title">{post.data.title}</h1>
+    <img class="article-cover" src={post.data.cover} alt={post.data.coverAlt} loading="eager" />
+  </Shell>
+
+  <Shell width="text">
+    <div class="article-body">
+      <p class="article-lede">{post.data.description}</p>
+      <Content />
+    </div>
+    <p class="back-link section-body">
+      <ArrowLink href="/publikacje/" quiet>{labels.backToBlog}</ArrowLink>
+    </p>
+  </Shell>
+
+  <AuthorBlock />
+  <Newsletter />
+</BaseLayout>

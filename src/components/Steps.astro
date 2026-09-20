@@ -1,0 +1,20 @@
+---
+import type { Step } from '@/lib/copy'
+
+interface Props {
+  steps: readonly Step[]
+}
+
+const { steps } = Astro.props
+---
+
+<ol class="steps">
+  {
+    steps.map((step) => (
+      <li class="step">
+        <span class="step-number">{step.number}/</span>
+        <span class="text-small">{step.text}</span>
+      </li>
+    ))
+  }
+</ol>

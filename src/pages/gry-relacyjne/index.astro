@@ -1,0 +1,39 @@
+---
+import AuthorBlock from '@/components/AuthorBlock.astro'
+import GameCard from '@/components/GameCard.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import OffsetBlock from '@/components/OffsetBlock.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import Shell from '@/components/Shell.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { fetchGameListings } from '@/lib/catalog'
+import { gamesCopy } from '@/lib/copy'
+
+const listings = await fetchGameListings()
+---
+
+<BaseLayout title={gamesCopy.title} description={gamesCopy.metaDescription}>
+  <PageTitle title={gamesCopy.title} />
+
+  <Shell width="narrow">
+    <h2 class="display-section text-center">{gamesCopy.intro.title}</h2>
+    <div class="prose text-small text-center section-body">
+      {gamesCopy.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </Shell>
+
+  <Shell>
+    <div class="card-grid">
+      {listings.map((listing) => <GameCard listing={listing} />)}
+    </div>
+  </Shell>
+
+  <Shell>
+    <OffsetBlock title={gamesCopy.origin.title}>
+      {gamesCopy.origin.paragraphs.map((paragraph) => <p class="text-small">{paragraph}</p>)}
+    </OffsetBlock>
+  </Shell>
+
+  <AuthorBlock />
+  <Newsletter />
+</BaseLayout>

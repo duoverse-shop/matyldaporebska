@@ -1,0 +1,27 @@
+---
+import PageTitle from '@/components/PageTitle.astro'
+import Shell from '@/components/Shell.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { privacyCopy } from '@/lib/copy'
+---
+
+<BaseLayout title={privacyCopy.title} description={privacyCopy.metaDescription}>
+  <PageTitle title={privacyCopy.title} />
+
+  <Shell width="text">
+    <div class="legal-sections">
+      {
+        privacyCopy.sections.map((section) => (
+          <section>
+            <h2 class="display-sub">{section.title}</h2>
+            <div class="prose text-small">
+              {section.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </Shell>
+</BaseLayout>

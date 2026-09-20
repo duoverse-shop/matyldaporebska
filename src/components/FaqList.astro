@@ -1,0 +1,32 @@
+---
+import type { FaqItem } from '@/lib/copy'
+
+interface Props {
+  items: readonly FaqItem[]
+}
+
+const { items } = Astro.props
+
+/** The design fills the left column first, then the right one. */
+const half = Math.ceil(items.length / 2)
+const columns = [items.slice(0, half), items.slice(half)]
+---
+
+<div class="faq-columns">
+  {
+    columns.map((column) => (
+      <div class="faq-column">
+        {column.map((item) => (
+          <details class="faq-item">
+            <summary>{item.question}</summary>
+            <div class="faq-answer">
+              {item.answer.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    ))
+  }
+</div>

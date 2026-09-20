@@ -1,0 +1,112 @@
+---
+import AuthorBlock from '@/components/AuthorBlock.astro'
+import Breadcrumb from '@/components/Breadcrumb.astro'
+import Button from '@/components/Button.astro'
+import IconFacts from '@/components/IconFacts.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import Shell from '@/components/Shell.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { fetchGameListings, type GameListing } from '@/lib/catalog'
+import { gamesCopy } from '@/lib/copy'
+import { labels } from '@/lib/site'
+
+export async function getStaticPaths() {
+  const listings = await fetchGameListings()
+
+  return listings.map((listing) => ({
+    params: { handle: listing.handle },
+    props: { listing },
+  }))
+}
+
+interface Props {
+  listing: GameListing
+}
+
+const { listing } = Astro.props
+const { marketing } = listing
+const gamesIndexHref = '/gry-relacyjne/'
+const trail = [
+  { href: '/', label: labels.home },
+  { href: gamesIndexHref, label: gamesCopy.title },
+]
+---
+
+<BaseLayout title={`${marketing.name} — ${marketing.kind}`} description={marketing.cardDescription}>
+  <Shell class="page-head">
+    <Breadcrumb trail={trail} current={listing.title} />
+    <div class="product-hero">
+      <figure class="product-stage">
+        <img src={marketing.image} alt={marketing.name} loading="eager" />
+      </figure>
+      <div>
+        <h1 class="display-sub">{marketing.headline}</h1>
+        <div class="prose text-small section-lede">
+          {marketing.intro.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        {listing.priceLabel && <p class="product-price">{listing.priceLabel}</p>}
+        <Button href={listing.cartUrl} variant="navy" external>{labels.addToCart}</Button>
+      </div>
+    </div>
+  </Shell>
+
+  <Shell>
+    <div class="product-split">
+      <figure class="product-split-media">
+        <img src={marketing.howItWorks.image} alt={marketing.howItWorks.imageAlt} loading="lazy" />
+      </figure>
+      <div class="product-split-body">
+        <h2 class="display-section">{marketing.howItWorks.title}</h2>
+        <div class="prose text-small">
+          {marketing.howItWorks.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+  </Shell>
+
+  <Shell width="narrow">
+    <IconFacts label={marketing.contents.label} summary={marketing.contents.summary} items={marketing.contents.facts} />
+  </Shell>
+
+  <Shell>
+    <div class="product-split product-split-flip">
+      <figure class="product-split-media">
+        <img src={marketing.audience.image} alt={marketing.audience.imageAlt} loading="lazy" />
+      </figure>
+      <div class="product-split-body">
+        <h2 class="display-section">{marketing.audience.title}</h2>
+        <div class="prose text-small">
+          {marketing.audience.paragraphs.map((paragraph) => <p class="pre-line">{paragraph}</p>)}
+        </div>
+        <p class="text-small section-lede">{marketing.audience.bulletsLede}</p>
+        <ul class="bullet-list text-small">
+          {marketing.audience.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+        <Button href={listing.cartUrl} variant="navy" external>{labels.addToCart}</Button>
+      </div>
+    </div>
+  </Shell>
+
+  <Shell width="narrow">
+    <h2 class="display-section text-center">{marketing.occasions.title}</h2>
+    <IconFacts items={marketing.occasions.items} columns={marketing.occasions.items.length} />
+  </Shell>
+
+  <Shell>
+    <div class="product-split">
+      <figure class="product-split-media">
+        <img src={marketing.distinctive.image} alt={marketing.distinctive.imageAlt} loading="lazy" />
+      </figure>
+      <div class="product-split-body">
+        <h2 class="display-section">{marketing.distinctive.title}</h2>
+        <div class="prose text-small">
+          {marketing.distinctive.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <Button href={gamesIndexHref}>{labels.otherGames}</Button>
+      </div>
+    </div>
+  </Shell>
+
+  <AuthorBlock />
+  <Newsletter />
+</BaseLayout>

@@ -18,32 +18,34 @@ Prices, stock, and checkout come from Shopify. Checkout is Shopify-hosted and Du
 
 | Path | Who changes it | How it goes live |
 |---|---|---|
-| `content/` | Agents and authors, constantly | Auto-build → preview bucket |
+| `content/posts/` | Agents and authors, constantly | Auto-build → preview bucket |
+| `src/lib/copy.ts`, `src/lib/products.ts` | Agents, when page or product copy changes | Same watcher as content |
 | `src/` | Agents, when design or shop widgets change | Same watcher as content |
 | Production | Human / explicit agent command | `publish:prod` after preview looks right |
 
 ```text
 content/
-  pages/           # index.md → /   o-mnie.md → /o-mnie/
-  posts/           # slug.md → /pisze/slug/
-  products/        # slug.md → /gry/slug/
+  posts/           # slug.md → /publikacje/slug/
 ```
 
 Frontmatter:
 
 ```yaml
 ---
-title: O mnie
+title: Kiedy kurs zmienia się o jeden stopień
 description: …
 publishedAt: 2026-08-16
-shopifyHandle: blizej   # only on product pages; must match Shopify
+category: relacje        # shown on the card and used by the blog filter
+cover: /images/window-light.jpg
+coverAlt: …
 draft: false
 ---
 ```
 
-- Never put prices, SKUs, or availability in markdown.
+- Markdown is for the blog only. Page copy is in `src/lib/copy.ts`, game copy in `src/lib/products.ts` — both follow the Figma design.
+- Never put prices, SKUs, or availability in markdown or in copy files.
 - `draft: true` is visible on preview only. Production builds drop drafts.
-- `shopifyHandle` values: `blizej`, `gra-w-otwarcie`, `ile-o-mnie-wiesz`, `siedem-pytan`, `razem`.
+- Game pages are generated from `gameOrder` in `src/lib/products.ts`; handles must match Shopify: `blizej`, `gra-w-otwarcie`, `ile-o-mnie-wiesz`, `siedem-pytan`, `razem`.
 
 ## Preview and production
 
@@ -61,6 +63,8 @@ npm run publish:prod        # production build (no drafts) → S3 prod → inval
 ```
 
 Copy `.env.example` to `.env`. Attach `infra/cloudfront-url-rewrite.js` to both distributions so `/o-mnie/` serves `index.html`.
+
+`PUBLIC_NEWSLETTER_ENDPOINT` is the MailerLite form action for the newsletter block. Without it the form posts nowhere. Fonts come from the Adobe Fonts kit (`utile`, `utile-display`) plus Caveat from Google Fonts.
 
 Shopify product data is fetched at **build** time. A token-less build still succeeds and links to `duoverse.shop`.
 

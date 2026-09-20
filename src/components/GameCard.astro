@@ -1,0 +1,25 @@
+---
+import Button from '@/components/Button.astro'
+import type { GameListing } from '@/lib/catalog'
+import { labels } from '@/lib/site'
+
+interface Props {
+  listing: GameListing
+}
+
+const { listing } = Astro.props
+const { marketing } = listing
+---
+
+<article class="game-card">
+  <a class="game-card-media" href={listing.pageUrl}>
+    <img src={marketing.image} alt={marketing.name} loading="lazy" />
+  </a>
+  <h3 class="card-title">{listing.title}</h3>
+  <p class="game-card-copy">{marketing.cardDescription}</p>
+  {listing.priceLabel && <p class="game-card-price">{listing.priceLabel}</p>}
+  <div class="game-card-actions">
+    <Button href={listing.cartUrl} variant="navy" external block>{labels.addToCart}</Button>
+    <Button href={listing.pageUrl} block>{labels.learnMoreButton}</Button>
+  </div>
+</article>

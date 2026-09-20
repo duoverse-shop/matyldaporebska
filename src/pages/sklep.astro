@@ -1,0 +1,28 @@
+---
+import ChipGrid from '@/components/ChipGrid.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import ProductCard from '@/components/ProductCard.astro'
+import Shell from '@/components/Shell.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { fetchGameListings } from '@/lib/catalog'
+import { shopCopy } from '@/lib/copy'
+
+const listings = await fetchGameListings()
+---
+
+<BaseLayout title={shopCopy.title} description={shopCopy.metaDescription}>
+  <PageTitle title={shopCopy.title} />
+
+  <Shell>
+    <ChipGrid items={shopCopy.categories} />
+  </Shell>
+
+  <Shell>
+    <div class="card-grid">
+      {listings.map((listing) => <ProductCard listing={listing} />)}
+    </div>
+  </Shell>
+
+  <Newsletter />
+</BaseLayout>

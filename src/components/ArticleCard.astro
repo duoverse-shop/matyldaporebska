@@ -1,18 +1,21 @@
 ---
+import Icon from '@/components/Icon.astro'
+import { postUrl, type Post } from '@/lib/posts'
+import { labels } from '@/lib/site'
+
 interface Props {
-  href: string
-  title: string
-  description: string
+  post: Post
 }
 
-const { href, title, description } = Astro.props
+const { post } = Astro.props
 ---
 
-<li>
-  <a class="card" href={href}>
-    <div class="card-body">
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </div>
-  </a>
-</li>
+<a class="article-card" href={postUrl(post)} data-category={post.data.category} data-title={post.data.title}>
+  <img src={post.data.cover} alt={post.data.coverAlt} loading="lazy" />
+  <h3>{post.data.title}</h3>
+  <p>{post.data.description}</p>
+  <span class="arrow-link">
+    {labels.readMore}
+    <Icon name="arrowRight" />
+  </span>
+</a>

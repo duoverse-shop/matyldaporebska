@@ -1,0 +1,16 @@
+---
+import { siteName, siteRole } from '@/lib/site'
+
+interface Props {
+  href?: string
+  class?: string
+}
+
+const { href = '/', class: className } = Astro.props
+const Tag = href ? 'a' : 'span'
+---
+
+<Tag class:list={['wordmark', className]} href={href || undefined}>
+  <span class="wordmark-name">{siteName}</span>
+  <span class="wordmark-role">{siteRole}</span>
+</Tag>

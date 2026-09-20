@@ -1,14 +1,15 @@
 ---
-description: Markdown content rules for pages, posts, and product copy
+description: Markdown content rules for blog posts
 globs: content/**/*.md
 alwaysApply: false
 ---
 
 # Content files
 
-- Frontmatter must include `title`, `description`, `publishedAt`, `draft`.
-- Product files in `content/products/` also need `shopifyHandle`: `blizej`, `gra-w-otwarcie`, `ile-o-mnie-wiesz`, `siedem-pytan`, or `razem`.
+- Markdown holds blog posts only. Page and product copy lives in `src/lib/copy.ts` and `src/lib/products.ts`.
+- Frontmatter must include `title`, `description`, `publishedAt`, `category`, `cover`, `coverAlt`, `draft`.
+- `category` is shown on the card and drives the filter on `/publikacje/`.
 - Never put prices, SKUs, or stock in markdown. Shopify owns those.
 - `draft: true` shows on local/preview only. Production drops it.
-- Public language is Polish. Filenames are slugs: `content/pages/o-mnie.md` → `/o-mnie/`, `content/posts/…` → `/pisze/…/`, `content/products/…` → `/gry/…/`.
+- Public language is Polish. Filenames are slugs: `content/posts/o-jeden-stopien.md` → `/publikacje/o-jeden-stopien/`.
 - This is Matylda’s voice, not the Duoverse shop. No cart UI, no shop navigation.

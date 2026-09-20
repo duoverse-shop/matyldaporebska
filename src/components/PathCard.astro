@@ -1,0 +1,28 @@
+---
+import ArrowLink from '@/components/ArrowLink.astro'
+import { labels } from '@/lib/site'
+
+interface Props {
+  tone: 'sand' | 'taupe'
+  title: string
+  paragraphs: readonly string[]
+  accent: string
+  href: string
+}
+
+const { tone, title, paragraphs, accent, href } = Astro.props
+
+const toneClasses = {
+  sand: 'path-sand',
+  taupe: 'path-taupe',
+}
+---
+
+<article class:list={['path-card', toneClasses[tone]]}>
+  <h3 class="card-title">{title}</h3>
+  <div class="prose text-small">
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <p class="path-card-accent text-small">{accent}</p>
+  <ArrowLink href={href}>{labels.learnMore}</ArrowLink>
+</article>

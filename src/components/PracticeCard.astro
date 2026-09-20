@@ -1,0 +1,32 @@
+---
+interface Props {
+  credentials: readonly string[]
+}
+
+const { credentials } = Astro.props
+---
+
+<div class="practice-card">
+  <p class="practice-credential" data-credentials={JSON.stringify(credentials)}>{credentials[0]}</p>
+</div>
+
+<script>
+  const credentialElement = document.querySelector<HTMLElement>('.practice-credential')
+  const credentials: string[] = JSON.parse(credentialElement?.dataset.credentials ?? '[]')
+  const visibleDuration = 4200
+  const fadeDuration = 450
+
+  if (credentialElement && credentials.length > 1) {
+    let index = 0
+
+    setInterval(() => {
+      credentialElement.dataset.fading = 'true'
+
+      setTimeout(() => {
+        index = (index + 1) % credentials.length
+        credentialElement.textContent = credentials[index]
+        credentialElement.dataset.fading = 'false'
+      }, fadeDuration)
+    }, visibleDuration)
+  }
+</script>

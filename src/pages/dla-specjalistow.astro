@@ -1,0 +1,40 @@
+---
+import ChipGrid from '@/components/ChipGrid.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import OffsetBlock from '@/components/OffsetBlock.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import Shell from '@/components/Shell.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { specialistsCopy } from '@/lib/copy'
+
+const categories = specialistsCopy.catalog.categories.map((label) => ({ label }))
+---
+
+<BaseLayout title={specialistsCopy.title} description={specialistsCopy.metaDescription} bodyClass="tint-sand">
+  <PageTitle title={specialistsCopy.title} />
+
+  <Shell>
+    <img class="page-banner" src={specialistsCopy.heroImage} alt={specialistsCopy.heroImageAlt} loading="eager" />
+  </Shell>
+
+  <Shell width="narrow">
+    <h2 class="display-section text-center">{specialistsCopy.intro.title}</h2>
+    <div class="prose text-small text-center section-body">
+      {specialistsCopy.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </Shell>
+
+  <Shell>
+    <OffsetBlock title={specialistsCopy.micro.title}>
+      {specialistsCopy.micro.paragraphs.map((paragraph) => <p class="text-small">{paragraph}</p>)}
+    </OffsetBlock>
+  </Shell>
+
+  <Shell width="narrow">
+    <h2 class="display-section text-center">{specialistsCopy.catalog.title}</h2>
+    <p class="lede-center section-lede">{specialistsCopy.catalog.lede}</p>
+    <ChipGrid items={categories} />
+  </Shell>
+
+  <Newsletter />
+</BaseLayout>

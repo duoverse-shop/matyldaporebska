@@ -2,6 +2,9 @@
 title: Kiedy kurs zmienia się o jeden stopień
 description: Szkic o małych zmianach w związku, które z czasem robią dużą różnicę.
 publishedAt: 2026-08-16
+category: relacje
+cover: /images/window-light.jpg
+coverAlt: Światło wpadające przez okno
 draft: true
 ---
 

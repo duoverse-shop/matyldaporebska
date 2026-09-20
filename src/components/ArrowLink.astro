@@ -1,0 +1,18 @@
+---
+import Icon from '@/components/Icon.astro'
+
+interface Props {
+  href: string
+  external?: boolean
+  quiet?: boolean
+  class?: string
+}
+
+const { href, external = false, quiet = false, class: className } = Astro.props
+const externalAttributes = external ? { target: '_blank', rel: 'noreferrer' } : {}
+---
+
+<a class:list={['arrow-link', quiet && 'arrow-link-quiet', className]} href={href} {...externalAttributes}>
+  <slot />
+  <Icon name="arrowRight" />
+</a>

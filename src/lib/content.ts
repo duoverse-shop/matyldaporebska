@@ -9,3 +9,11 @@ export function isPublished(entry: { data: { draft: boolean } }) {
 export function isPreviewBuild() {
   return import.meta.env.PUBLIC_IS_PREVIEW === '1'
 }
+
+export function formatPublishedDate(date: Date) {
+  return date.toLocaleDateString('pl-PL', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}

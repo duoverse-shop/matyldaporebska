@@ -1,0 +1,28 @@
+---
+import type { SignalItem } from '@/lib/copy'
+
+interface Props {
+  items: readonly SignalItem[]
+}
+
+const { items } = Astro.props
+
+const styleClasses = {
+  caps: 'signal-caps',
+  hand: 'signal-hand',
+  bold: 'signal-bold',
+  plain: undefined,
+}
+---
+
+<ul class="signal-cloud">
+  {
+    items.map((item) => (
+      <li
+        class:list={[styleClasses[item.style]]}
+        style={`--x: ${item.x}; --y: ${item.y}; --w: ${item.width}`}
+        set:html={item.text}
+      />
+    ))
+  }
+</ul>

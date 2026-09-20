@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string
+  flip?: boolean
+}
+
+const { title, flip = false } = Astro.props
+---
+
+<div class:list={['offset-block', flip && 'offset-block-flip']}>
+  <h2 class="offset-block-heading">{title}</h2>
+  <div class="offset-block-panel prose">
+    <slot />
+  </div>
+</div>

@@ -1,9 +1,40 @@
+---
+import Icon from '@/components/Icon.astro'
+import Shell from '@/components/Shell.astro'
+import Wordmark from '@/components/Wordmark.astro'
+import { contactEmail, footerLegalNav, footerNav, labels, socialLinks } from '@/lib/site'
+---
+
 <footer class="site-footer">
-  <p class="footer-brand">Matylda Porębska</p>
-  <nav class="footer-nav" aria-label="Stopka">
-    <a href="/o-mnie/">O mnie</a>
-    <a href="/pisze/">Piszę</a>
-    <a href="/gry/">Gry</a>
-    <a href="https://duoverse.shop">Duoverse</a>
-  </nav>
+  <Shell>
+    <div class="site-footer-inner">
+      <ul class="footer-links">
+        {
+          footerNav.map((link) => (
+            <li>
+              <a class="arrow-link" href={link.href}>
+                {link.label}
+                <Icon name="arrowRight" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <Wordmark class="footer-brand" />
+      <div class="footer-contact">
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        {footerLegalNav.map((link) => <a href={link.href}>{link.label}</a>)}
+        <div class="footer-social">
+          {
+            socialLinks.map((link) => (
+              <a href={link.href} target="_blank" rel="noreferrer" aria-label={link.label}>
+                <Icon name={link.icon} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <p class="footer-legal">{labels.copyright} {labels.designCredit}</p>
+  </Shell>
 </footer>

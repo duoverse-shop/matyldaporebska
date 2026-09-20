@@ -1,0 +1,29 @@
+---
+export type ButtonVariant = 'outline' | 'rose' | 'navy'
+
+interface Props {
+  href?: string
+  variant?: ButtonVariant
+  external?: boolean
+  block?: boolean
+  class?: string
+  type?: 'button' | 'submit'
+}
+
+const { href, variant = 'outline', external = false, block = false, class: className, type = 'button' } = Astro.props
+
+const classes = ['btn', `btn-${variant}`, block && 'btn-block', className]
+const externalAttributes = external ? { target: '_blank', rel: 'noreferrer' } : {}
+---
+
+{
+  href ? (
+    <a class:list={classes} href={href} {...externalAttributes}>
+      <slot />
+    </a>
+  ) : (
+    <button class:list={classes} type={type}>
+      <slot />
+    </button>
+  )
+}

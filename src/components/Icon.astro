@@ -1,0 +1,151 @@
+---
+import type { IconName } from '@/lib/icons'
+
+interface Props {
+  name: IconName
+}
+
+const { name } = Astro.props
+
+const viewBoxes: Record<IconName, string> = {
+  cart: '0 0 20 20',
+  close: '0 0 20 20',
+  arrowRight: '0 0 12 12',
+  arrowUp: '0 0 16 16',
+  search: '0 0 18 18',
+  facebook: '0 0 22 22',
+  linkedin: '0 0 22 22',
+  instagram: '0 0 22 22',
+  players: '0 0 56 44',
+  time: '0 0 56 44',
+  age: '0 0 56 44',
+  table: '0 0 56 44',
+  friends: '0 0 56 44',
+  family: '0 0 56 44',
+  gift: '0 0 56 44',
+  coffee: '0 0 56 44',
+}
+---
+
+<svg viewBox={viewBoxes[name]} aria-hidden="true" focusable="false">
+  {
+    name === 'cart' && (
+      <path d="M2 3h2.2l1 2.6m0 0 2.1 7.6a1.7 1.7 0 0 0 1.6 1.2h6.1a1.7 1.7 0 0 0 1.6-1.2l1.6-5.6a.8.8 0 0 0-.8-1H5.2M8.6 17.4a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0Zm8 0a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    )
+  }
+  {
+    name === 'close' && (
+      <path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    )
+  }
+  {name === 'arrowRight' && <path d="M0 5.2h9.1L6.3 2.4 7.2 1.5 11.6 6l-4.4 4.5-.9-1 2.8-2.8H0z" />}
+  {
+    name === 'arrowUp' && (
+      <path d="M8 13V3.6M8 3l4.2 4.2M8 3 3.8 7.2" stroke-linecap="round" stroke-linejoin="round" />
+    )
+  }
+  {
+    name === 'search' && (
+      <g stroke-linecap="round">
+        <circle cx="7.6" cy="7.6" r="5.6" />
+        <path d="M11.8 11.8 16.4 16.4" />
+      </g>
+    )
+  }
+  {
+    name === 'facebook' && (
+      <path d="M11 0a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm2.6 7.3h-1.4c-.5 0-.6.2-.6.7v1.3h2l-.2 2.1h-1.8v6.2H9.2v-6.2H7.8V9.3h1.4V7.5c0-1.8.9-2.7 3-2.7h1.4Z" />
+    )
+  }
+  {
+    name === 'linkedin' && (
+      <path d="M11 0a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM8.1 16.2H5.9V8.8h2.2Zm-1.1-8.4a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm9.1 8.4H14v-3.9c0-1-.4-1.6-1.2-1.6-.7 0-1.1.5-1.3 1a2 2 0 0 0-.1.7v3.8H9.3s0-6.4 0-7.4h2.1v1a2.6 2.6 0 0 1 2.3-1.2c1.6 0 2.4 1.1 2.4 3.3Z" />
+    )
+  }
+  {
+    name === 'instagram' && (
+      <path d="M11 0a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm5.6 13.4a3.2 3.2 0 0 1-3.2 3.2H8.6a3.2 3.2 0 0 1-3.2-3.2V8.6a3.2 3.2 0 0 1 3.2-3.2h4.8a3.2 3.2 0 0 1 3.2 3.2ZM11 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 4.8a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm3.4-4.9a.7.7 0 1 1-1.4 0 .7.7 0 0 1 1.4 0Z" />
+    )
+  }
+  {
+    name === 'players' && (
+      <g>
+        <circle cx="19.5" cy="13" r="4.8" />
+        <path d="M11 36v-7a8.5 8.5 0 0 1 17 0v7" />
+        <circle cx="36.5" cy="13" r="4.8" />
+        <path d="M28 36v-7a8.5 8.5 0 0 1 17 0v7" />
+      </g>
+    )
+  }
+  {
+    name === 'time' && (
+      <g>
+        <path d="M20.6 4.6h14.8M20.6 39.4h14.8" />
+        <path d="M23 4.6v4.2c0 5.4 5 8.4 5 13.2s-5 7.8-5 13.2v4.2M33 4.6v4.2c0 5.4-5 8.4-5 13.2s5 7.8 5 13.2v4.2" />
+        <path d="M24.6 33.4c.9-2.5 3.4-4.2 3.4-4.2s2.5 1.7 3.4 4.2Z" />
+      </g>
+    )
+  }
+  {
+    name === 'age' && (
+      <g>
+        <circle cx="28" cy="22" r="15" />
+        <text class="icon-label" x="28" y="27">
+          18+
+        </text>
+      </g>
+    )
+  }
+  {
+    name === 'table' && (
+      <g>
+        <path d="M15.4 24.6h25.2M18.4 24.6v9.4M37.6 24.6v9.4M15.4 34h6M34.6 34h6" />
+        <path d="M28 24.6v-5.2M24.6 15.2c0-2 1.5-3.6 3.4-3.6s3.4 1.6 3.4 3.6c0 2.4-3.4 4.2-3.4 4.2s-3.4-1.8-3.4-4.2Z" />
+        <path d="M18.2 12.4c0-1.1.9-2 2-2s2 .9 2 2c0 1.3-2 2.4-2 2.4s-2-1.1-2-2.4ZM33.8 8.6c0-1.1.9-2 2-2s2 .9 2 2c0 1.3-2 2.4-2 2.4s-2-1.1-2-2.4Z" />
+      </g>
+    )
+  }
+  {
+    name === 'friends' && (
+      <g>
+        <circle cx="15" cy="15" r="3.4" />
+        <path d="M9.5 33v-5a5.5 5.5 0 0 1 11 0v5" />
+        <circle cx="28" cy="13" r="3.4" />
+        <path d="M22.5 33v-5a5.5 5.5 0 0 1 11 0v5" />
+        <circle cx="41" cy="15" r="3.4" />
+        <path d="M35.5 33v-5a5.5 5.5 0 0 1 11 0v5" />
+      </g>
+    )
+  }
+  {
+    name === 'family' && (
+      <g>
+        <circle cx="17" cy="14" r="3.6" />
+        <path d="M11 33v-5.6a6 6 0 0 1 12 0V33" />
+        <circle cx="32" cy="14" r="3.6" />
+        <path d="M26 33v-5.6a6 6 0 0 1 12 0V33" />
+        <circle cx="44" cy="21" r="2.6" />
+        <path d="M40 33v-3.6a4 4 0 0 1 8 0V33" />
+      </g>
+    )
+  }
+  {
+    name === 'gift' && (
+      <g>
+        <path d="M15.4 18.4h25.2v4.8H15.4zM17.8 23.2h20.4v15.4H17.8z" />
+        <path d="M28 18.4v20.2" />
+        <path d="M28 18.4c-3.4 0-6.2-1.4-6.2-4a3.2 3.2 0 0 1 3.2-3.2c2.4 0 3 2.6 3 7.2ZM28 18.4c3.4 0 6.2-1.4 6.2-4a3.2 3.2 0 0 0-3.2-3.2c-2.4 0-3 2.6-3 7.2Z" />
+        <path d="M28 9.4c0-1.1.9-2 2-2s2 .9 2 2c0 1.3-2 2.4-2 2.4" />
+      </g>
+    )
+  }
+  {
+    name === 'coffee' && (
+      <g>
+        <path d="M17.6 15.6h19.2v9.6a9.6 9.6 0 0 1-19.2 0z" />
+        <path d="M36.8 17.8h2.6a3.4 3.4 0 0 1 0 6.8h-2.6M13.6 38.4h27.2" />
+        <path d="M24.4 11.6c0-1.6 1.8-2.2 1.8-3.8M30 11.6c0-1.6 1.8-2.2 1.8-3.8" />
+      </g>
+    )
+  }
+</svg>

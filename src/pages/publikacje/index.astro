@@ -1,0 +1,33 @@
+---
+import ArticleCard from '@/components/ArticleCard.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import PostFilters from '@/components/PostFilters.astro'
+import Shell from '@/components/Shell.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { blogCopy } from '@/lib/copy'
+import { fetchPosts } from '@/lib/posts'
+import { labels } from '@/lib/site'
+
+const posts = await fetchPosts()
+---
+
+<BaseLayout title={blogCopy.title} description={blogCopy.metaDescription}>
+  <PageTitle title={blogCopy.title} />
+
+  <Shell width="narrow">
+    <div class="prose text-small text-center">
+      {blogCopy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <PostFilters categories={blogCopy.categories} />
+  </Shell>
+
+  <Shell>
+    <div class="card-grid">
+      {posts.map((post) => <ArticleCard post={post} />)}
+    </div>
+    <p class="lede-center" data-post-empty hidden={posts.length > 0}>{labels.noPosts}</p>
+  </Shell>
+
+  <Newsletter />
+</BaseLayout>

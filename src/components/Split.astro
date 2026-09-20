@@ -1,0 +1,18 @@
+---
+interface Props {
+  image: string
+  imageAlt: string
+  flip?: boolean
+}
+
+const { image, imageAlt, flip = false } = Astro.props
+---
+
+<div class:list={['split', flip && 'split-flip']}>
+  <figure class="split-media">
+    <img src={image} alt={imageAlt} loading="lazy" />
+  </figure>
+  <div class="split-body">
+    <slot />
+  </div>
+</div>
